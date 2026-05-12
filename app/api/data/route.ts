@@ -93,9 +93,12 @@ export async function GET() {
       // Skip rows without material name
       if (!namaMaterial) continue;
 
-      const pemakaianHari = parseNumber(cols[3]?.replace(/"/g, ''));
-      const stokAkhir = parseNumber(cols[4]?.replace(/"/g, '') || cols[6]?.replace(/"/g, ''));
-      const hari = parseNumber(cols[5]?.replace(/"/g, ''));
+      // Kolom mapping (0-based index):
+      // cols[3]=Volume Lalu, cols[4]=Pendatangan, cols[5]=Pemakaian/Hari
+      // cols[6]=SALDO AKHIR, cols[7]=Hari/Umur, cols[8]=Harga Satuan, cols[9]=Total HarSat
+      const pemakaianHari = parseNumber(cols[5]?.replace(/"/g, ''));
+      const stokAkhir = parseNumber(cols[6]?.replace(/"/g, ''));
+      const hari = parseNumber(cols[7]?.replace(/"/g, ''));
       const hargaSatuan = parseNumber(cols[8]?.replace(/"/g, ''));
       const totalNilai = parseNumber(cols[9]?.replace(/"/g, ''));
 

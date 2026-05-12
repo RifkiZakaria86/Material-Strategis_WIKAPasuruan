@@ -181,7 +181,7 @@ export default function Charts({ kategoriData, materials }: ChartsProps) {
               <LabelList
                 dataKey="Nilai Rupiah"
                 position="top"
-                formatter={(val: number) => formatRupiah(val)}
+                formatter={(val: unknown) => formatRupiah(Number(val))}
                 style={{ fill: '#8fa3c8', fontSize: 9 }}
               />
             </Bar>
